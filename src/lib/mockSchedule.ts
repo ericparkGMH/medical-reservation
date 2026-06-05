@@ -27,11 +27,16 @@ function generateSlots(): TimeSlot[] {
     if (d.getDay() === 0) continue;
 
     const dateStr = d.toISOString().split('T')[0];
-    const isSaturday = d.getDay() === 6;
+    const dayOfWeek = d.getDay();
+    const isMonday = dayOfWeek === 1;
+    const isSaturday = dayOfWeek === 6;
 
+    // 점심 12:30~13:30, 월 ~18:00, 화~금 ~17:00, 토 09:00~13:00
     const times = isSaturday
-      ? ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30']
-      : ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30'];
+      ? ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '12:30']
+      : isMonday
+      ? ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30']
+      : ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '12:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'];
 
     for (const doctor of doctors) {
       for (const time of times) {
@@ -106,8 +111,8 @@ export function getAvailableSlots(
 
     if (preferredTime) {
       const h = parseInt(slot.startTime.split(':')[0]);
-      if (preferredTime === 'morning' && (h < 9 || h >= 12)) return false;
-      if (preferredTime === 'afternoon' && (h < 13 || h >= 17)) return false;
+      if (preferredTime === 'morning' && (h < 9 || h >= 13)) return false;
+      if (preferredTime === 'afternoon' && (h < 13 || h >= 18)) return false;
       if (preferredTime === 'evening' && h < 17) return false;
     }
     return true;

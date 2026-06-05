@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: '진료 예약 도우미 | 서울 중앙 의원',
+  title: '진료 예약 도우미 | 좋은문화병원',
   description: 'AI 기반 진료 예약 자동화 시스템',
 };
 

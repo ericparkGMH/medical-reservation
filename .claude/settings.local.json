@@ -10,7 +10,26 @@
       "Bash(git --version)",
       "Bash(git init *)",
       "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git commit *)",
+      "Bash(sudo npm install -g vercel)",
+      "Bash(npx vercel *)",
+      "Bash(echo \"PID: $!\")",
+      "Bash(echo \"Dev server PID: $!\")",
+      "Read(//private/tmp/**)",
+      "WebFetch(domain:localhost)",
+      "Bash(curl -s http://localhost:3001)",
+      "Bash(npm list *)",
+      "Bash(gh --version)",
+      "Bash(gh auth *)",
+      "Bash(~/.local/bin/gh --version)",
+      "Bash(~/.local/bin/gh auth *)",
+      "Bash(osascript *)",
+      "Bash(open -a Terminal ~/.local/bin)",
+      "Bash(GH_TOKEN=* gh auth *)",
+      "Bash(GH_TOKEN=* gh repo *)",
+      "Bash(vercel whoami *)",
+      "Bash(~/.local/bin/vercel *)",
+      "Bash(GH_TOKEN=* git push origin main)"
     ]
   }
 }

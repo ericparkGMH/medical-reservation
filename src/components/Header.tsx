@@ -9,7 +9,7 @@ export default function Header() {
         </div>
         <div>
           <h1 className="font-bold text-slate-900 leading-tight text-base">진료 예약 도우미</h1>
-          <p className="text-xs text-slate-400">서울 중앙 의원 · AI 자동 예약</p>
+          <p className="text-xs text-slate-400">좋은문화병원 · AI 자동 예약</p>
         </div>
         <div className="ml-auto flex items-center gap-1.5">
           <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />

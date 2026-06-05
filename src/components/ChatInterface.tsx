@@ -9,11 +9,12 @@ import ChatMessageBubble from './ChatMessage';
 import TypingIndicator from './TypingIndicator';
 import ConfirmModal from './ConfirmModal';
 import { Send, RefreshCw, CalendarDays } from 'lucide-react';
+import confetti from 'canvas-confetti';
 
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  content: `안녕하세요! 서울 중앙 의원 예약 도우미입니다 😊
+  content: `안녕하세요! 좋은문화병원 예약 도우미입니다 😊
 
 진료 예약을 도와드리겠습니다. 불편하신 증상이나 원하시는 진료과를 말씀해 주세요.
 
@@ -145,6 +146,10 @@ export default function ChatInterface({ apiKey, onResetKey }: Props) {
 
     setMessages(prev => [...prev, confirmMsg]);
     setPendingSuggestion(null);
+
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+    setTimeout(() => confetti({ particleCount: 60, spread: 120, origin: { x: 0.1, y: 0.7 }, angle: 60 }), 200);
+    setTimeout(() => confetti({ particleCount: 60, spread: 120, origin: { x: 0.9, y: 0.7 }, angle: 120 }), 200);
   }
 
   function handleKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
@@ -165,7 +170,7 @@ export default function ChatInterface({ apiKey, onResetKey }: Props) {
       <div className="flex items-center justify-between px-4 py-2 border-b border-slate-100 bg-white/80 backdrop-blur-sm">
         <div className="flex items-center gap-2 text-sm text-slate-500">
           <CalendarDays className="w-4 h-4 text-blue-500" />
-          <span>서울 중앙 의원 AI 예약 시스템</span>
+          <span>좋은문화병원 AI 예약 시스템</span>
         </div>
         <div className="flex items-center gap-2">
           <button

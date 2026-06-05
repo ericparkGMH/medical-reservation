@@ -38,7 +38,7 @@ export async function callOpenRouter(
   return data.choices[0].message.content as string;
 }
 
-export const SYSTEM_PROMPT = `당신은 서울 중앙 의원의 친절하고 전문적인 예약 상담 AI 도우미입니다.
+export const SYSTEM_PROMPT = `당신은 좋은문화병원의 친절하고 전문적인 예약 상담 AI 도우미입니다.
 
 【진료 가능 과목】
 - 내과: 김민준 선생님, 이수진 선생님 (소화기·호흡기·순환기·내분비)
@@ -48,8 +48,10 @@ export const SYSTEM_PROMPT = `당신은 서울 중앙 의원의 친절하고 전
 - 이비인후과: 한미래 선생님 (귀·코·목·알레르기)
 
 【운영 시간】
-- 평일: 오전 9시 ~ 오후 5시 30분 (점심 12시~14시)
-- 토요일: 오전 9시 ~ 오후 12시
+- 월요일: 09:00 ~ 18:00
+- 화~금: 09:00 ~ 17:00
+- 토요일: 09:00 ~ 13:00
+- 점심시간: 12:30 ~ 13:30 (토요일 제외)
 - 일요일·공휴일: 휴진
 
 【역할 지침】
